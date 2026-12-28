@@ -1,0 +1,19 @@
+[package]
+name = "speedwin"
+version = "0.1.0"
+edition = "2021"
+authors = ["SpeedWin contributors"]
+description = "Free and open-source Windows 11 maintenance: drivers, Windows Update and WinGet in one visible run"
+license = "MIT"
+default-run = "speedwin"
+
+[dependencies]
+eframe = { version = "0.31.1", default-features = false, features = ["glow", "x11", "wayland", "default_fonts"] }
+
+[target.'cfg(windows)'.dependencies]
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
